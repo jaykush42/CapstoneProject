@@ -1,10 +1,8 @@
 package Base;
 
-import Utils.Capture;
-import Utils.Utility;
+import Utils.ConfigFileReader;
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
-import com.aventstack.extentreports.Status;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -30,7 +28,7 @@ public class Browser {
 
     public static void openBrowser() throws Exception {
         try {
-            String choice = Utility.properties("browser");
+            String choice = ConfigFileReader.properties("browser");
             if (choice.equalsIgnoreCase("Chrome"))
                 driver = new ChromeDriver();
             else if (choice.equalsIgnoreCase("Edge"))
@@ -43,9 +41,9 @@ public class Browser {
     }
 
     public static void navigate( ) throws Exception {
-        String title = Utility.properties("title");
+        String title = ConfigFileReader.properties("title");
         try {
-            driver.get(Utility.properties("url"));
+            driver.get(ConfigFileReader.properties("url"));
             driver.manage().window().maximize();
             actions = new Actions(driver);
             wait = new WebDriverWait(driver, Duration.ofSeconds(10));

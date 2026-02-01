@@ -3,7 +3,6 @@ package Pages;
 import Base.Browser;
 import Locators.SearchedPageObjects;
 import Utils.Scroll;
-import Utils.Utility;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -21,7 +20,6 @@ public class SearchedPage extends Browser {
     public SearchedPage() {
         searchedPageObjects = new SearchedPageObjects();
     }
-
 
 
     public void selectCar(String carDetails) {

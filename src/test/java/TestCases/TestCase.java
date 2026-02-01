@@ -2,7 +2,7 @@ package TestCases;
 
 import Base.Browser;
 import Pages.*;
-import Utils.Utility;
+import Utils.ConfigFileReader;
 import org.testng.annotations.Test;
 
 import java.util.ArrayList;
@@ -22,18 +22,18 @@ public class TestCase {
 
         UserLoginPage userLoginPage = new UserLoginPage();
 
-        String email = Utility.properties("email");
-        String password = Utility.properties("password");
+        String email = ConfigFileReader.properties("email");
+        String password = ConfigFileReader.properties("password");
 
         userLoginPage.login(email,password);
 
         SearchedPage searchedPage = new SearchedPage();
 
-        String carName = Utility.properties("carName");
+        String carName = ConfigFileReader.properties("carName");
 
-        String carYear = Utility.properties("carYear");
+        String carYear = ConfigFileReader.properties("carYear");
 
-        String carPrice = Utility.properties("carPrice");
+        String carPrice = ConfigFileReader.properties("carPrice");
 
         String selectCar = carName + " " + carYear + " " + carPrice;
 
@@ -42,13 +42,13 @@ public class TestCase {
         CarDetailsPage carDetailsPage = new CarDetailsPage();
 
         List<String> carDetails = new ArrayList<>();
-        carDetails.add(Utility.properties("pickUpDate"));
-        carDetails.add(Utility.properties("returnDate"));
-        carDetails.add(Utility.properties("childSeat"));
-        carDetails.add(Utility.properties("babyChair"));
-        carDetails.add(Utility.properties("GPS"));
-        carDetails.add(Utility.properties("Trailer"));
-        carDetails.add(Utility.properties("RoofRack"));
+        carDetails.add(ConfigFileReader.properties("pickUpDate"));
+        carDetails.add(ConfigFileReader.properties("returnDate"));
+        carDetails.add(ConfigFileReader.properties("childSeat"));
+        carDetails.add(ConfigFileReader.properties("babyChair"));
+        carDetails.add(ConfigFileReader.properties("GPS"));
+        carDetails.add(ConfigFileReader.properties("Trailer"));
+        carDetails.add(ConfigFileReader.properties("RoofRack"));
 
 
         carDetailsPage.fillBookingDetails(carDetails);
@@ -56,21 +56,21 @@ public class TestCase {
         // Booking the Car
         List<String> bookingDetails = new ArrayList<>();
 
-        bookingDetails.add(Utility.properties("firstName"));
-        bookingDetails.add(Utility.properties("lastName"));
-        bookingDetails.add(Utility.properties("email"));
-        bookingDetails.add(Utility.properties("phone"));
-        bookingDetails.add(Utility.properties("address"));
-        bookingDetails.add(Utility.properties("city"));
-        bookingDetails.add(Utility.properties("state"));
-        bookingDetails.add(Utility.properties("zip"));
+        bookingDetails.add(ConfigFileReader.properties("firstName"));
+        bookingDetails.add(ConfigFileReader.properties("lastName"));
+        bookingDetails.add(ConfigFileReader.properties("email"));
+        bookingDetails.add(ConfigFileReader.properties("phone"));
+        bookingDetails.add(ConfigFileReader.properties("address"));
+        bookingDetails.add(ConfigFileReader.properties("city"));
+        bookingDetails.add(ConfigFileReader.properties("state"));
+        bookingDetails.add(ConfigFileReader.properties("zip"));
 
-        bookingDetails.add(Utility.properties("additionalInfo"));
+        bookingDetails.add(ConfigFileReader.properties("additionalInfo"));
         BookingOrderPage bookingOrderPage = new BookingOrderPage();
 
         bookingOrderPage.fillBookingOrderDetails(bookingDetails);
 
-        String coupon = Utility.properties("coupon");
+        String coupon = ConfigFileReader.properties("coupon");
         bookingOrderPage.placeOrder(coupon);
     }
 }

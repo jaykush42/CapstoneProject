@@ -1,175 +1,152 @@
 package StepDefinition;
 
 import Base.Browser;
-import Pages.HomePage;
-import Pages.SearchedPage;
+import Pages.*;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
+import java.util.ArrayList;
+import java.util.List;
+import Hooks.Hooks;
 
 public class CarBookStepDefinitions {
 
-    // 1. User opens the browser
-    @Given("User opens the browser")
-    public void userOpensTheBrowser() throws Exception {
-        // Code to initialize WebDriver and open the browser (e.g., Chrome, Firefox)
-        System.out.println("Opening the browser...");
-        Browser.openBrowser();
+    @Given("the user is on the homepage")
+    public void the_user_is_on_the_homepage() throws Exception {
+        try {
+            // Navigate to the homepage
+            System.out.println("Home Page ...");
+            Browser.navigate();
+        } catch (Exception e) {
+            System.out.println("Error while navigating on Home Page");
+        }
     }
 
-    // 2. User enters the application URL
-    @When("User enters the application URL")
-    public void userEntersTheApplicationURL() throws Exception {
-        // Code to navigate to the application URL
-        System.out.println("Entering the application URL...");
-        Browser.navigate();
+    @When("the user logs in with email {string} and password {string}")
+    public void the_user_logs_in_with_email_and_password(String email, String password) throws Exception {
+        try {
+            Hooks.extentTest.info("User logs in with email.");
+
+            // Navigate to login page and perform login
+            System.out.println("Logging in with email and password");
+            HomePage homePage = new HomePage();
+            homePage.clickOnUserLoginButton();
+
+            UserLoginPage userLoginPage = new UserLoginPage();
+            userLoginPage.login(email, password);
+
+            Hooks.extentTest.pass("Step passed: User logs in with email.");
+        } catch (Exception e) {
+            // Log failure
+            Utils.Capture.screenShot("LoginPage");
+            Hooks.extentTest.addScreenCaptureFromPath("../ScreenShots/" + "LoginPage" + ".png");
+            Hooks.extentTest.fail("Step failed: User logs in with email " + email);
+            throw e;
+        }
     }
 
+    @When("the user selects the car with the details {string}, {string}, and {string}")
+    public void the_user_selects_the_car_with_the_details_and(String carName, String carYear, String carPrice) throws Exception {
+        try {
+            Hooks.extentTest.info("User selects the car ");
+            // Select the car based on the details
+            System.out.println("Selecting car: " + carName + " " + carYear + " with price: " + carPrice);
+            SearchedPage searchedPage = new SearchedPage();
+            searchedPage.selectCar(carName + " " + carYear + " " + carPrice);
 
-    // 13. User should be redirected to login page if not logged in
-    @Then("User should be redirected to login page if not logged in")
-    public void userShouldBeRedirectedToLoginPage() {
-        // Code to check if user is redirected to the login page
-        System.out.println("Verifying redirection to login page...");
-        // Example:
-        // assertTrue(driver.getCurrentUrl().contains("login"));
+            Hooks.extentTest.pass("Step passed: User selects the car ");
+        } catch (Exception e) {
+            Utils.Capture.screenShot("SearchingCar");
+            Hooks.extentTest.addScreenCaptureFromPath("../ScreenShots/" + "SearchingCar" + ".png");
+            Hooks.extentTest.fail("Step failed: User selects the car " + carName + " " + carYear + " with price " + carPrice);
+            throw e;
+        }
     }
 
-    // 14. User enters username and password
-    @When("User enters username {string} and password {string}")
-    public void userEntersUsernameAndPassword(String username, String password) {
-        // Code to enter login credentials
-        System.out.println("Entering username and password...");
-        // Example:
-        // driver.findElement(By.id("username")).sendKeys(username);
-        // driver.findElement(By.id("password")).sendKeys(password);
+    @When("the user fills in the car booking details with pick-up date {string}, return date {string}, child seat {string}, baby chair {string}, GPS {string}, trailer {string}, roof rack {string}")
+    public void the_user_fills_in_the_car_booking_details_with_pick_up_date_return_date_child_seat_baby_chair_gps_trailer_roof_rack(
+            String pickUpDate, String returnDate, String childSeat, String babyChair, String GPS, String Trailer, String RoofRack) throws Exception {
+        try {
+            Hooks.extentTest.info("User fills in the car booking details with pick-up date ");
+            // Fill in booking details
+            System.out.println("Filling in booking details for pick-up date: " + pickUpDate + ", return date: " + returnDate);
+            CarDetailsPage carDetailsPage = new CarDetailsPage();
+
+            List<String> carDetails = new ArrayList<>();
+            carDetails.add(pickUpDate);
+            carDetails.add(returnDate);
+            carDetails.add(childSeat);
+            carDetails.add(babyChair);
+            carDetails.add(GPS);
+            carDetails.add(Trailer);
+            carDetails.add(RoofRack);
+
+            carDetailsPage.fillBookingDetails(carDetails);
+
+            Hooks.extentTest.pass("Step passed: User fills in the car booking details");
+        } catch (Exception e) {
+            Utils.Capture.screenShot("FillingDateRange");
+            Hooks.extentTest.addScreenCaptureFromPath("../ScreenShots/" + "FillingDateRange" + ".png");
+            Hooks.extentTest.fail("Step failed: User fills in the car booking details");
+            throw e;
+        }
     }
 
-    // 15. User clicks on login button
-    @When("User clicks on login button")
-    public void userClicksOnLoginButton() {
-        // Code to click the login button
-        System.out.println("Clicking on login button...");
-        // Example:
-        // driver.findElement(By.id("loginButton")).click();
+    @When("the user fills in the booking order details with first name {string}, last name {string}, email {string}, phone {string}, address {string}, city {string}, state {string}, zip {string} and additional info {string}")
+    public void the_user_fills_in_the_booking_order_details_with_first_name_last_name_email_phone_address_city_state_zip_and_additional_info(
+            String firstName, String lastName, String email, String phone, String address, String city, String state, String zip, String additionalInfo) throws Exception {
+        try {
+            // Fill in the booking order details
+            System.out.println("Filling in booking order details for: " + firstName + " " + lastName);
+            BookingOrderPage bookingOrderPage = new BookingOrderPage();
+
+            List<String> bookingDetails = new ArrayList<>();
+            bookingDetails.add(firstName);
+            bookingDetails.add(lastName);
+            bookingDetails.add(email);
+            bookingDetails.add(phone);
+            bookingDetails.add(address);
+            bookingDetails.add(city);
+            bookingDetails.add(state);
+            bookingDetails.add(zip);
+            bookingDetails.add(additionalInfo);
+
+            bookingOrderPage.fillBookingOrderDetails(bookingDetails);
+
+            Hooks.extentTest.info("User fills in the booking order details for " + firstName + " " + lastName);
+            
+            Hooks.extentTest.pass("Step passed: User fills in the booking order details");
+        } catch (Exception e) {
+            Utils.Capture.screenShot("FillingBookingDetails");
+            Hooks.extentTest.addScreenCaptureFromPath("../ScreenShots/" + "FillingBookingDetails" + ".png");
+            Hooks.extentTest.fail("Step failed: User fills in the booking order details");
+            throw e;
+        }
     }
 
-    // 16. User should be logged in successfully
-    @Then("User should be logged in successfully")
-    public void userShouldBeLoggedInSuccessfully() {
-        // Code to verify the login was successful
-        System.out.println("Verifying successful login...");
-        // Example:
-        // assertTrue(driver.findElement(By.id("userProfile")).isDisplayed());
+    @And("the user places the order {string}")
+    public void theUserPlacesTheOrder(String coupon) throws Exception {
+        try {
+            Hooks.extentTest.info("User places the order.");
+            // Placing the order
+            System.out.println("Placing the booking order");
+            BookingOrderPage bookingOrderPage = new BookingOrderPage();
+            bookingOrderPage.placeOrder(coupon);
+
+
+            Hooks.extentTest.pass("Step passed: User places the order.");
+        } catch (Exception e) {
+            Utils.Capture.screenShot("PlacingOrder");
+            Hooks.extentTest.addScreenCaptureFromPath("../ScreenShots/" + "PlacingOrder" + ".png");
+            Hooks.extentTest.fail("Step failed: User places the order." );
+            throw e;
+        }
     }
 
-
-    // 3. User verifies the application logo
-    @Then("User verifies the application logo")
-    public void userVerifiesTheApplicationLogo() {
-        // Code to check that the logo is visible on the page
-        System.out.println("Verifying the application logo...");
-        HomePage homePage = new HomePage();
-
-        homePage.verifyHomeLogo();
-        homePage.clickOnCarsButton();
-    }
-
-    // 4. User enters search details with location, pickup date, and return date
-    @When("User enters search details with location {string}, pickup date {string}, and return date {string}")
-    public void userEntersSearchDetails(String location, String pickupDate, String returnDate) {
-        // Code to fill the search form with the provided details
-        System.out.println("Entering search details: " + location + ", " + pickupDate + ", " + returnDate);
-
-    }
-
-    // 5. User clicks on search
-    @When("User clicks on search")
-    public void userClicksOnSearch() {
-        // Code to click the search button
-        System.out.println("Clicking on search...");
-
-    }
-
-    // 6. User should see the car search results
-    @Then("User selects the car {string}")
-    public void userSelectsTheCar(String carName) {
-        // Code to verify that search results are displayed
-        System.out.println("User selecting the cars..."+ carName);
-        SearchedPage searchedPage = new SearchedPage();
-        searchedPage.selectCar(carName);
-    }
-
-    @When("User navigates to the car details page, verifies car {string}")
-    public void userNavigatesToTheCarDetailsPageVerifiesCar(String carName) {
-        // Write code here that turns the phrase above into concrete actions
-        System.out.println("Car Details Page...."+ carName);
-    }
-
-    // 10. User selects pickup date and return date
-    @Then("User selects pickup date {string} and return date {string}")
-    public void userSelectsPickupDateAndReturnDate(String pickupDate, String returnDate) {
-        // Code to select dates on the booking page
-        System.out.println("Selecting pickup date " + pickupDate + " and return date " + returnDate);
-
-    }
-
-    // 11. User selects additional options
-    @When("User selects additional options {string}")
-    public void userSelectsAdditionalOptions(String extraOptions) {
-        // Code to select extra options (e.g., GPS, Child Seat)
-        System.out.println("Selecting additional options: " + extraOptions);
-        // Example:
-        // driver.findElement(By.id("extraOptions")).sendKeys(extraOptions);
-    }
-
-    // 12. User clicks on book button
-    @When("User clicks on book button")
-    public void userClicksOnBookButton() {
-        // Code to click the book button
-        System.out.println("Clicking on the book button...");
-        // Example:
-        // driver.findElement(By.id("bookButton")).click();
-    }
-
-
-    // 17. User is on booking details page
-    @Then("User is on booking details page")
-    public void userIsOnBookingDetailsPage() {
-        // Code to verify user is on booking details page
-        System.out.println("Verifying booking details page...");
-        // Example:
-        // assertTrue(driver.getCurrentUrl().contains("booking-details"));
-    }
-
-    // 18. User enters booking details
-    @When("User enters booking details with full name {string}, mobile number {string}, and address {string}")
-    public void userEntersBookingDetails(String fullName, String mobileNumber, String address) {
-        // Code to fill booking details
-        System.out.println("Entering booking details: " + fullName + ", " + mobileNumber + ", " + address);
-        // Example:
-        // driver.findElement(By.id("fullName")).sendKeys(fullName);
-        // driver.findElement(By.id("mobileNumber")).sendKeys(mobileNumber);
-        // driver.findElement(By.id("address")).sendKeys(address);
-    }
-
-    // 19. User places the order
-    @When("User places the order")
-    public void userPlacesTheOrder() {
-        // Code to click on the "Place Order" button
-        System.out.println("Placing the order...");
-        // Example:
-        // driver.findElement(By.id("placeOrderButton")).click();
-    }
-
-    // 20. User should see booking confirmation message
-    @Then("User should see booking confirmation message")
-    public void userShouldSeeBookingConfirmationMessage() {
-        // Code to verify booking confirmation message
-        System.out.println("Verifying booking confirmation...");
-        // Example:
-        // assertTrue(driver.findElement(By.id("confirmationMessage")).isDisplayed());
-    }
-
-
+    @Then("the car booking should be successfully placed")
+    public void the_car_booking_should_be_successfully_placed() throws Exception {
+            // Verify booking confirmation or order placement success
+            System.out.println("Verifying booking success...");
+       }
 }

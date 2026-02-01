@@ -1,14 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
-<suite name="All Test Suite">
+<suite name="Capstone Project Suites">
     <test verbose="2" preserve-order="true"
-          name="test1">
+         name="EndToEndBooking">
         <classes>
-            <class name="TestCases.TestCase">
-                <methods>
-                    <include name="testEndToEndFollow"/>
-                </methods>
-            </class>
+            <class name="TestRunner.TestRunner"/>
         </classes>
     </test>
 </suite>

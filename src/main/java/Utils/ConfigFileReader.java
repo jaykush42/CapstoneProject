@@ -3,7 +3,7 @@ package Utils;
 import java.io.FileReader;
 import java.util.Properties;
 
-public class Utility {
+public class ConfigFileReader {
 
     public static String properties(String data) throws Exception{
         String propertiesData = null;
