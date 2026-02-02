@@ -13,7 +13,7 @@ public class HomePage extends Browser {
 
     public void verifyHomeLogo(){
         wait.until(ExpectedConditions.visibilityOf(homePageObjects.homeLogoElement));
-        homePageObjects.homeLogoElement.isDisplayed();
+        wait.until(ExpectedConditions.visibilityOf(homePageObjects.homePageImg));
     }
 
     public void clickOnCarsButton(){

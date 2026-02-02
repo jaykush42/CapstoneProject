@@ -13,6 +13,9 @@ public class HomePageObjects extends Browser {
     @FindBy(xpath = "//a[@href='/']")
     public WebElement homeLogoElement;
 
+    @FindBy(tagName = "img")
+    public WebElement homePageImg;
+
   //  @FindBy(xpath = "//a[@href='/cars']")
     @FindBy(linkText = "Cars")
     public WebElement carsButton;

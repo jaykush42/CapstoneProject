@@ -26,11 +26,15 @@ public class CarBookStepDefinitions {
     @When("the user logs in with email {string} and password {string}")
     public void the_user_logs_in_with_email_and_password(String email, String password) throws Exception {
         try {
+            HomePage homePage = new HomePage();
+            homePage.verifyHomeLogo();
+
             Hooks.extentTest.info("User logs in with email.");
+            Utils.Capture.screenShot("HomePage");
+            Hooks.extentTest.addScreenCaptureFromPath("../ScreenShots/HomePage.png");
 
             // Navigate to login page and perform login
             System.out.println("Logging in with email and password");
-            HomePage homePage = new HomePage();
             homePage.clickOnUserLoginButton();
 
             UserLoginPage userLoginPage = new UserLoginPage();

@@ -26,8 +26,6 @@ public class Hooks {
         Browser.navigate();
         extentTest = extentReports.createTest(scenario.getName(), String.join(", ", scenario.getSourceTagNames()));
         extentTest.info("Browser opened for scenario: " + scenario.getName());
-        Utils.Capture.screenShot("HomePage");
-        extentTest.addScreenCaptureFromPath("../ScreenShots/HomePage.png");
     }
 
     @After
